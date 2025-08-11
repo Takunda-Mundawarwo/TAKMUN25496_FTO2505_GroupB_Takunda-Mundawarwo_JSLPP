@@ -1,4 +1,4 @@
-import { addTask, retrieveTasks } from "./data.js";
+import { retrieveTasks, saveTasks } from "./localStorage.js";
 
 const toDoList = document.getElementById("todo-list");
 const doingList = document.getElementById("doing-list");
