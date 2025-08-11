@@ -1,15 +1,5 @@
-export { addTask, retrieveTasks };
+export { retrieveTasks };
 import { tasks } from "./app.js";
-
-/**
- * Adds new task to task array saves updated array
- *
- * @param {Task} task - The task object
- */
-function addTask(task) {
-  tasks.push(task);
-  saveTasks(tasks);
-}
 
 /**
  * Retrieves and returns tasks from local storage
