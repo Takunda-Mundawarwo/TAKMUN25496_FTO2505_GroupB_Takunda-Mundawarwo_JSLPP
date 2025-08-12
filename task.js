@@ -1,4 +1,5 @@
 import { tasks } from "./app.js";
+import { saveTasks } from "./localStorage.js";
 
 export default class Task {
   /**
@@ -20,33 +21,36 @@ export default class Task {
     this.description = description;
     this.status = status;
   }
+}
 
-  /**
-   * Adds new task to task array saves updated array
-   *
-   * @param {Task} task - The task object
-   */
-  addTask(task) {
-    tasks.push(task);
-  }
+/**
+ * Adds new task to task array saves updated array
+ *
+ * @param {Task} task - The task object
+ */
+export function addNewTask(task) {
+  tasks.push(task);
+  saveTasks(tasks);
+}
 
-  /**
-   * Updates Existing task in tasks array
-   *
-   * @param {Task} updatedTask - The updated Task object
-   */
-  updateTask(updatedTask) {
-    const updatedIndex = tasks.findIndex((task) => task.id == updatedTask.id);
-    tasks.splice(updatedIndex, 1, updatedTask);
-  }
+/**
+ * Updates Existing task in tasks array
+ *
+ * @param {Task} updatedTask - The updated Task object
+ */
+export function updateTask(updatedTask) {
+  const updatedIndex = tasks.findIndex((task) => task.id == updatedTask.id);
+  tasks.splice(updatedIndex, 1, updatedTask);
+  saveTasks(tasks);
+}
 
-  /**
-   * Deletes a Task from the tasks array
-   *
-   * @param {Number} deletedTaskId - The id of the task being deleted
-   */
-  deleteTask(deletedTaskId) {
-    const deletedIndex = tasks.findIndex((task) => task.id == deletedTaskId);
-    tasks.splice(deletedIndex, 1);
-  }
+/**
+ * Deletes a Task from the tasks array
+ *
+ * @param {Number} deletedTaskId - The id of the task being deleted
+ */
+export function deleteTask(deletedTaskId) {
+  const deletedIndex = tasks.findIndex((task) => task.id == deletedTaskId);
+  tasks.splice(deletedIndex, 1);
+  saveTasks(tasks);
 }

@@ -5,7 +5,6 @@ const toDoList = document.getElementById("todo-list");
 const doingList = document.getElementById("doing-list");
 const doneList = document.getElementById("done-list");
 
-const statuses = ["todo", "doing", "done"];
 export const tasks = retrieveTasks();
 
 //render all tasks on app load
