@@ -90,11 +90,19 @@
         </div>
         <div class="modal-title">
           <label for="modal-title"><h4>Title</h4></label>
-          <textarea class="input body-large" id="modal-title"></textarea>
+          <textarea
+            class="input body-large"
+            id="modal-title"
+            placeholder="e.g. Take chilled break"
+          ></textarea>
         </div>
         <div class="modal-description">
           <label for="modal-description"><h4>Description</h4></label>
-          <textarea class="input body-large" id="modal-description"></textarea>
+          <textarea
+            class="input body-large"
+            id="modal-description"
+            placeholder="e.g. Pet your dog, have a cup of coffee, dance to your favourite song and come back to crush this challenge."
+          ></textarea>
         </div>
         <div class="modal-status">
           <label for="modal-status"><h4>Status</h4></label>
@@ -104,7 +112,7 @@
             <option value="done">done</option>
           </select>
         </div>
-        <div id="btns-update">
+        <div id="btns-update" class="hidden">
           <button
             type="submit"
             id="btn-save-changes"
@@ -116,7 +124,11 @@
             Delete Task
           </button>
         </div>
-        <button type="submit" id="btn-create-task" class="button-primary-small">
+        <button
+          type="submit"
+          id="btn-create-task"
+          class="button-primary-small hidden"
+        >
           Create Task
         </button>
       </form>
