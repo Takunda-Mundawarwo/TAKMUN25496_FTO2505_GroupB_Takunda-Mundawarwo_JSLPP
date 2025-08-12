@@ -126,14 +126,45 @@
     background-color: #67e2ae;
   }
 
-  .button-primary {
+  .button-primary-large {
     color: white;
     font-size: 0.9375rem;
+    font-weight: bold;
+    background-color: var(--btn-primary);
+    padding: 0.9375rem;
+    border: none;
+    border-radius: 6.25rem;
+    cursor: pointer;
+  }
+
+  .button-primary-small {
+    color: white;
+    font-size: 0.8125rem;
     font-weight: bold;
     background-color: var(--btn-primary);
     padding: 0.5rem;
     border: none;
     border-radius: 6.25rem;
+    cursor: pointer;
+  }
+  .button-primary-large:hover,
+  .button-primary-small:hover {
+    background-color: var(--btn-primary-hover);
+  }
+
+  .button-destructive {
+    color: white;
+    font-size: 0.8125rem;
+    font-weight: bold;
+    background-color: var(--red);
+    padding: 0.5rem;
+    border: none;
+    border-radius: 6.25rem;
+    cursor: pointer;
+  }
+
+  .button-destructive:hover {
+    background-color: var(--red-hover);
   }
 
   .btn-board {
@@ -159,10 +190,6 @@
     }
   }
 
-  .button-primary:hover {
-    background-color: var(--btn-primary-hover);
-  }
-
   .modal {
     position: fixed;
     top: 0;
@@ -176,12 +203,13 @@
   }
 
   .modal-content {
+    box-sizing: border-box;
     opacity: 1;
     background-color: white;
     padding: 1.5rem;
     margin: 1rem;
     width: 100%;
-    max-width: 600px;
+    max-width: 479px;
     border-radius: 0.625rem;
     position: relative;
     display: flex;
@@ -189,12 +217,24 @@
     row-gap: 1.5rem;
   }
 
-  .modal-add-content {
-    max-width: 479px;
+  #btns-update {
+    display: flex;
+    row-gap: 1rem;
+    flex-direction: column;
+
+    @media (min-width: 768px) {
+      flex-direction: row;
+      justify-content: space-between;
+
+      #btn-save-changes,
+      #btn-delete-task {
+        width: 200px;
+      }
+    }
   }
 
-  .modal-content h4 {
-    letter-spacing: normal;
+  .modal-update > #btn-create-task {
+    display: none;
   }
 
   #close-btn {
@@ -261,7 +301,7 @@
   }
 
   .hidden {
-    display: none;
+    display: none !important;
   }
 }
 
