@@ -39,6 +39,23 @@ export function setupModalOpenHandler() {
   });
 }
 
+export function setupModalCloseHandler() {
+  //close modal with close button
+  btnClose.addEventListener("click", () => {
+    modal.classList.add("hidden");
+    createTaskBtn.classList.add("hidden");
+    updateTaskBtns.classList.add("hidden");
+  });
+
+  //Close modal on ESC key
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      modal.classList.add("hidden");
+      addModal.classList.add("hidden");
+    }
+  });
+}
+
 /**
  * Opens the modal either populated with information for
  * a selected task, or with no task infomation.
