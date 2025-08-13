@@ -83,11 +83,14 @@
 
     <!-- Add/update Task Modal -->
     <div class="modal hidden" id="modal">
-      <form id="modal-content" class="modal-content">
+      <form id="modal-content" class="modal-content" novalidate>
+        <!--Modal Header-->
         <div>
           <h2 id="modal-label"></h2>
           <span id="close-btn">&times;</span>
         </div>
+
+        <!-- Title input & Invalid Input Pop-up -->
         <div class="modal-title">
           <label for="modal-title"><h4>Title</h4></label>
           <textarea
@@ -96,7 +99,12 @@
             required
             placeholder="e.g. Take chilled break"
           ></textarea>
+          <span id="input-error" class="hidden">
+            ❗ Please fill out this field.
+          </span>
         </div>
+
+        <!-- Description Input -->
         <div class="modal-description">
           <label for="modal-description"><h4>Description</h4></label>
           <textarea
@@ -105,6 +113,8 @@
             placeholder="e.g. Pet your dog, have a cup of coffee, dance to your favourite song and come back to crush this challenge."
           ></textarea>
         </div>
+
+        <!-- Status Input -->
         <div class="modal-status">
           <label for="modal-status"><h4>Status</h4></label>
           <select name="modal-status" id="modal-status" class="body-large">
@@ -113,6 +123,8 @@
             <option value="done">done</option>
           </select>
         </div>
+
+        <!-- Modal Submit Buttons -->
         <div id="btns-update" class="hidden">
           <button
             type="submit"
@@ -124,6 +136,21 @@
           <button type="submit" id="btn-delete-task" class="button-destructive">
             Delete Task
           </button>
+          <div id="modal-confirm-deletion" class="hidden">
+            <h3>
+              ❗<br />
+              Are you sure?
+            </h3>
+            <h4>This action cannot be undone.</h4>
+            <div id="btns-delete">
+              <button id="btn-confirm-deletion" class="button-destructive">
+                Delete
+              </button>
+              <button id="btn-cancel-deletion" class="button-secondary">
+                Cancel
+              </button>
+            </div>
+          </div>
         </div>
         <button
           type="submit"

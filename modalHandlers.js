@@ -19,6 +19,9 @@ const createTaskBtn = document.getElementById("btn-create-task");
 const updateTaskBtns = document.getElementById("btns-update");
 const saveChangesBtn = document.getElementById("btn-save-changes");
 const deleteTaskBtn = document.getElementById("btn-delete-task");
+const confirmDeletionModal = document.getElementById("modal-confirm-deletion");
+const confirmDeleteBtn = document.getElementById("btn-confirm-deletion");
+const cancelDeletionBtn = document.getElementById("btn-cancel-deletion");
 
 export function setupModalOpenHandler() {
   //open Add New Task modal
@@ -61,38 +64,44 @@ export function setupModalFormSubmitHandler() {
   createTaskBtn.addEventListener("click", (e) => {
     e.preventDefault();
 
-    if (modalTitle.checkValidity()) {
+    if (isInputValid()) {
       const title = modalTitle.value.trim();
       const description = modalDescription.value.trim();
       const status = STATUSES[modalStatus.selectedIndex];
       const task = new Task(title, description, status);
       addNewTask(task);
       closeModal();
-    } else {
-      modalTitle.reportValidity();
     }
   });
 
   saveChangesBtn.addEventListener("click", (e) => {
     e.preventDefault();
 
-    if (modalTitle.checkValidity()) {
+    if (isInputValid()) {
       const title = modalTitle.value.trim();
       const description = modalDescription.value.trim();
       const status = STATUSES[modalStatus.selectedIndex];
       const task = new Task(title, description, status, idOfTaskToUpdate);
       updateTask(task);
       closeModal();
-    } else {
-      modalTitle.reportValidity();
     }
   });
 
   deleteTaskBtn.addEventListener("click", (e) => {
     e.preventDefault();
+    confirmDeletionModal.classList.remove("hidden");
+  });
+
+  confirmDeleteBtn.addEventListener("click", (e) => {
+    e.preventDefault();
 
     deleteTask(idOfTaskToUpdate);
     closeModal();
+  });
+
+  cancelDeletionBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    confirmDeletionModal.classList.add("hidden");
   });
 }
 
@@ -115,5 +124,23 @@ function openModal(task = { title: "", description: "", status: "todo" }) {
 function closeModal() {
   createTaskBtn.classList.add("hidden");
   updateTaskBtns.classList.add("hidden");
+  document.getElementById("input-error").classList.add("hidden");
+  confirmDeletionModal.classList.add("hidden");
   modal.classList.add("hidden");
+}
+
+/**
+ * Checks if input provided to modal is valid,
+ *
+ * @returns {boolean} - True if modal input is valid, else false
+ */
+function isInputValid() {
+  const title = modalTitle.value.trim();
+
+  if (title) {
+    return true;
+  }
+
+  document.getElementById("input-error").classList.remove("hidden");
+  return false;
 }
