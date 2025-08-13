@@ -50,3 +50,15 @@ export function updateRenderedTask(updatedTask) {
     renderTask(updatedTask);
   }
 }
+
+/**
+ * Removes a task from the DOM
+ *
+ * @param {number} deletedTaskId The Id of the task to be deleted.
+ */
+export function deleteRenderedTask(deletedTaskId) {
+  const taskToDelete = renderedTasks.find(
+    (task) => task.dataset.id == deletedTaskId
+  );
+  taskToDelete.remove();
+}
