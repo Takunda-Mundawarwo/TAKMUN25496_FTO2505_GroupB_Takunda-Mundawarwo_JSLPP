@@ -38,10 +38,11 @@ export function renderTask(task) {
  * @param {Task} updatedTask The updated task object.
  */
 export function updateRenderedTask(updatedTask) {
+  //Get NodeList of tasks elements and convert it into an array
   const renderedTasksNodeList = document.querySelectorAll("#task");
   const renderedTasksArray = [];
-
   renderedTasksNodeList.forEach((task) => renderedTasksArray.push(task));
+
   const taskToUpdate = renderedTasksArray.find(
     (task) => task.dataset.id == updatedTask.id
   );
@@ -60,8 +61,12 @@ export function updateRenderedTask(updatedTask) {
  * @param {number} deletedTaskId The Id of the task to be deleted.
  */
 export function deleteRenderedTask(deletedTaskId) {
-  const renderedTasks = document.querySelectorAll("#task");
-  const taskToDelete = renderedTasks.find(
+  //Get NodeList of tasks elements and convert it into an array
+  const renderedTasksNodeList = document.querySelectorAll("#task");
+  const renderedTasksArray = [];
+  renderedTasksNodeList.forEach((task) => renderedTasksArray.push(task));
+
+  const taskToDelete = renderedTasksArray.find(
     (task) => task.dataset.id == deletedTaskId
   );
   taskToDelete.remove();
