@@ -1,4 +1,5 @@
 import { retrieveTasks } from "./localStorage.js";
+import { renderTask } from "./render.js";
 import {
   setupModalOpenHandler,
   setupModalCloseHandler,
@@ -7,7 +8,11 @@ import {
 
 export const tasks = retrieveTasks();
 
-//render all tasks on app load
-tasks.forEach(renderTask);
+function initialiseKanban() {
+  setupModalOpenHandler();
+  setupModalCloseHandler();
+  setupModalFormSubmitHandler();
+  tasks.forEach(renderTask);
+}
 
-setupModalOpenHandler();
+document.addEventListener("DOMContentLoaded", initialiseKanban);

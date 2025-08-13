@@ -6,7 +6,7 @@ import {
   deleteRenderedTask,
 } from "./render.js";
 
-export default class Task {
+export class Task {
   /**
    * Creates a new Task object
    *

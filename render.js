@@ -1,9 +1,8 @@
-import Task from "./task";
+import { Task } from "./task.js";
 
 const toDoList = document.getElementById("todo-list");
 const doingList = document.getElementById("doing-list");
 const doneList = document.getElementById("done-list");
-const renderedTasks = document.querySelectorAll("#task");
 
 /**
  * Renders a task in its appropriate column on the document.
@@ -39,9 +38,10 @@ export function renderTask(task) {
  * @param {Task} updatedTask The updated task object.
  */
 export function updateRenderedTask(updatedTask) {
-  const taskToUpdate = renderedTasks.find((task) => {
-    task.dataset.id == updatedTask.id;
-  });
+  const renderedTasks = document.querySelectorAll("#task");
+  const taskToUpdate = renderedTasks.find(
+    (task) => task.dataset.id == updatedTask.id
+  );
 
   if (taskToUpdate.dataset.status == updatedTask.status) {
     taskToUpdate.innerText == updatedTask.title;
@@ -57,6 +57,7 @@ export function updateRenderedTask(updatedTask) {
  * @param {number} deletedTaskId The Id of the task to be deleted.
  */
 export function deleteRenderedTask(deletedTaskId) {
+  const renderedTasks = document.querySelectorAll("#task");
   const taskToDelete = renderedTasks.find(
     (task) => task.dataset.id == deletedTaskId
   );

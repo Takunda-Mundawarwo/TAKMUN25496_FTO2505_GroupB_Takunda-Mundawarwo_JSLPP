@@ -2,10 +2,10 @@ import { tasks } from "./app.js";
 import { Task, addNewTask, updateTask, deleteTask } from "./task.js";
 
 const STATUSES = ["todo", "doing", "done"];
-let updatingTaskId = null;
+let idOfTaskToUpdate = null;
 
 //Page Elements
-const renderedTasks = document.querySelectorAll("#task");
+const tasksSection = document.getElementById("tasks-section");
 const btnsAddTask = document.querySelectorAll("#btn-add-task");
 
 //Modal Elements
@@ -16,7 +16,7 @@ const modalTitle = document.getElementById("modal-title");
 const modalDescription = document.getElementById("modal-description");
 const modalStatus = document.getElementById("modal-status");
 const createTaskBtn = document.getElementById("btn-create-task");
-const updateTaskBtns = document.getElementById("bts-update");
+const updateTaskBtns = document.getElementById("btns-update");
 const saveChangesBtn = document.getElementById("btn-save-changes");
 const deleteTaskBtn = document.getElementById("btn-delete-task");
 
@@ -31,16 +31,15 @@ export function setupModalOpenHandler() {
   });
 
   //open Update Task modal
-  renderedTasks.forEach((renderedTask) => {
-    renderedTask.addEventListener("click", (renderedTask) => {
-      updatingTaskId = renderedTask.dataset.id;
+  tasksSection.addEventListener("click", function (event) {
+    if (event.target.id === "task") {
+      //Find selected task & open modal with task details
       modalLabel.innerText = "Task";
+      idOfTaskToUpdate = event.target.dataset.id;
       updateTaskBtns.classList.remove("hidden");
-      const selectedTask = tasks.find(
-        (task) => task.id == renderedTask.dataset.id
-      );
+      const selectedTask = tasks.find((task) => task.id == idOfTaskToUpdate);
       openModal(selectedTask);
-    });
+    }
   });
 }
 
@@ -81,7 +80,7 @@ export function setupModalFormSubmitHandler() {
       const title = modalTitle.value;
       const description = modalDescription.value;
       const status = STATUSES[modalStatus.selectedIndex];
-      const task = new Task(title, description, status, updatingTaskId);
+      const task = new Task(title, description, status, idOfTaskToUpdate);
       updateTask(task);
       closeModal();
     } else {
@@ -92,7 +91,7 @@ export function setupModalFormSubmitHandler() {
   deleteTaskBtn.addEventListener("click", (e) => {
     e.preventDefault();
 
-    deleteTask(updatingTaskId);
+    deleteTask(idOfTaskToUpdate);
     closeModal();
   });
 }
@@ -114,7 +113,7 @@ function openModal(task = { title: "", description: "", status: "todo" }) {
 }
 
 function closeModal() {
-  modal.classList.add("hidden");
   createTaskBtn.classList.add("hidden");
   updateTaskBtns.classList.add("hidden");
+  modal.classList.add("hidden");
 }
