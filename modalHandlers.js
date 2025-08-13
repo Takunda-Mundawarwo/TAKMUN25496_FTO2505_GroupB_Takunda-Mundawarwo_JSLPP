@@ -61,9 +61,9 @@ export function setupModalFormSubmitHandler() {
   createTaskBtn.addEventListener("click", (e) => {
     e.preventDefault();
 
-    if (modalTitle.checkValidity) {
-      const title = modalTitle.value;
-      const description = modalDescription.value;
+    if (modalTitle.checkValidity()) {
+      const title = modalTitle.value.trim();
+      const description = modalDescription.value.trim();
       const status = STATUSES[modalStatus.selectedIndex];
       const task = new Task(title, description, status);
       addNewTask(task);
@@ -76,9 +76,9 @@ export function setupModalFormSubmitHandler() {
   saveChangesBtn.addEventListener("click", (e) => {
     e.preventDefault();
 
-    if (modalTitle.checkValidity) {
-      const title = modalTitle.value;
-      const description = modalDescription.value;
+    if (modalTitle.checkValidity()) {
+      const title = modalTitle.value.trim();
+      const description = modalDescription.value.trim();
       const status = STATUSES[modalStatus.selectedIndex];
       const task = new Task(title, description, status, idOfTaskToUpdate);
       updateTask(task);
