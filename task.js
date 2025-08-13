@@ -1,5 +1,10 @@
 import { tasks } from "./app.js";
 import { saveTasks } from "./localStorage.js";
+import {
+  renderTask,
+  updateRenderedTask,
+  deleteRenderedTask,
+} from "./render.js";
 
 export default class Task {
   /**
@@ -31,6 +36,7 @@ export default class Task {
 export function addNewTask(task) {
   tasks.push(task);
   saveTasks(tasks);
+  renderTask(task);
 }
 
 /**
@@ -42,6 +48,7 @@ export function updateTask(updatedTask) {
   const updatedIndex = tasks.findIndex((task) => task.id == updatedTask.id);
   tasks.splice(updatedIndex, 1, updatedTask);
   saveTasks(tasks);
+  updateRenderedTask(updatedTask);
 }
 
 /**
@@ -53,4 +60,5 @@ export function deleteTask(deletedTaskId) {
   const deletedIndex = tasks.findIndex((task) => task.id == deletedTaskId);
   tasks.splice(deletedIndex, 1);
   saveTasks(tasks);
+  deleteRenderedTask(deletedTaskId);
 }
