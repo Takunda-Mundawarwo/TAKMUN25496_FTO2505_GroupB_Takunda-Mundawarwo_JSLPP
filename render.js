@@ -16,18 +16,67 @@ export function renderTask(task) {
   renderedTask.innerText = task.title;
   renderedTask.setAttribute("data-id", task.id);
   renderedTask.setAttribute("data-status", task.status);
+  renderedTask.classList.add(`${task.priority}`);
 
   switch (task.status) {
     case "todo":
-      toDoList.appendChild(renderedTask);
+      if (task.priority == "high") {
+        toDoList.prepend(renderedTask);
+      } else if (task.priority == "medium") {
+        //Find last high priority task and insert current task after it
+        const toDoTasksArray = Array.from(toDoList.querySelectorAll("#task"));
+        let firstLowPriorityToDo = toDoTasksArray.find((task) =>
+          task.classList.contains("low")
+        );
+
+        if (firstLowPriorityToDo) {
+          toDoList.insertBefore(renderedTask, firstLowPriorityToDo);
+        } else {
+          toDoList.appendChild(renderedTask);
+        }
+      } else {
+        toDoList.appendChild(renderedTask);
+      }
       break;
 
     case "doing":
-      doingList.appendChild(renderedTask);
+      if (task.priority == "high") {
+        doingList.prepend(renderedTask);
+      } else if (task.priority == "medium") {
+        //Find first low priority task and insert current task before it
+        const doingTasksArray = Array.from(doingList.querySelectorAll("#task"));
+        let firstLowPriorityDoing = doingTasksArray.find((task) =>
+          task.classList.contains("low")
+        );
+
+        if (firstLowPriorityDoing) {
+          doingList.insertBefore(renderedTask, firstLowPriorityDoing);
+        } else {
+          doingList.appendChild(renderedTask);
+        }
+      } else {
+        doingList.appendChild(renderedTask);
+      }
       break;
 
     case "done":
-      doneList.appendChild(renderedTask);
+      if (task.priority == "high") {
+        doneList.prepend(renderedTask);
+      } else if (task.priority == "medium") {
+        //Find first low priority task and insert current task before it
+        const doneTasksArray = Array.from(doneList.querySelectorAll("#task"));
+        let firstLowPriorityDone = doneTasksArray.find((task) =>
+          task.classList.contains("low")
+        );
+
+        if (firstLowPriorityDone) {
+          doneList.insertBefore(renderedTask, firstLowPriorityDone);
+        } else {
+          doneList.appendChild(renderedTask);
+        }
+      } else {
+        doneList.appendChild(renderedTask);
+      }
       break;
   }
 }
@@ -39,15 +88,16 @@ export function renderTask(task) {
  */
 export function updateRenderedTask(updatedTask) {
   //Get NodeList of tasks elements and convert it into an array
-  const renderedTasksNodeList = document.querySelectorAll("#task");
-  const renderedTasksArray = [];
-  renderedTasksNodeList.forEach((task) => renderedTasksArray.push(task));
+  const renderedTasksArray = Array.from(document.querySelectorAll("#task"));
 
   const taskToUpdate = renderedTasksArray.find(
     (task) => task.dataset.id == updatedTask.id
   );
 
-  if (taskToUpdate.dataset.status == updatedTask.status) {
+  if (
+    taskToUpdate.dataset.status == updatedTask.status &&
+    taskToUpdate.classList.contains(updatedTask.priority)
+  ) {
     taskToUpdate.innerHTML = updatedTask.title;
   } else {
     taskToUpdate.remove();
@@ -61,10 +111,7 @@ export function updateRenderedTask(updatedTask) {
  * @param {number} deletedTaskId The Id of the task to be deleted.
  */
 export function deleteRenderedTask(deletedTaskId) {
-  //Get NodeList of tasks elements and convert it into an array
-  const renderedTasksNodeList = document.querySelectorAll("#task");
-  const renderedTasksArray = [];
-  renderedTasksNodeList.forEach((task) => renderedTasksArray.push(task));
+  const renderedTasksArray = Array.from(document.querySelectorAll("#task"));
 
   const taskToDelete = renderedTasksArray.find(
     (task) => task.dataset.id == deletedTaskId

@@ -13,18 +13,21 @@ export class Task {
    * @param {string} title The task title
    * @param {string} description The task description
    * @param {string} status The task status
+   * @param {string} priority The task priority level
    * @param {number} id (optional) The tasks id
    */
   constructor(
     title,
     description,
     status,
+    priority,
     id = tasks.length ? Math.max(...tasks.map((t) => t.id)) + 1 : 1
   ) {
     this.id = id;
     this.title = title;
     this.description = description;
     this.status = status;
+    this.priority = priority;
   }
 }
 

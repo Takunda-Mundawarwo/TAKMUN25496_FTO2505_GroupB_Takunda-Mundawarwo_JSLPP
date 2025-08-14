@@ -13,7 +13,6 @@ export function retrieveTasks() {
   if (tasksJSON) {
     try {
       const retrievedTasks = JSON.parse(tasksJSON);
-      console.log("tasks were parsed");
       return retrievedTasks;
     } catch (error) {
       console.error("Error parsing tasks from localStorage", error);

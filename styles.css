@@ -119,6 +119,18 @@
     cursor: pointer;
   }
 
+  .high {
+    border: 1px solid red;
+  }
+
+  .medium {
+    border: 1px solid orange;
+  }
+
+  .low {
+    border: 1px solid green;
+  }
+
   .dot {
     display: block;
     height: 15px;
@@ -257,6 +269,7 @@
     width: fit-content;
     border-radius: 0.75rem;
     padding: 0.875rem 2rem;
+    margin: auto;
     margin-bottom: 1rem;
   }
 

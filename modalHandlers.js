@@ -2,6 +2,7 @@ import { tasks } from "./app.js";
 import { Task, addNewTask, updateTask, deleteTask } from "./task.js";
 
 const STATUSES = ["todo", "doing", "done"];
+const PRIORITIES = ["low", "medium", "high"];
 let idOfTaskToUpdate = null;
 
 //Page Elements
@@ -15,6 +16,7 @@ const modalLabel = document.getElementById("modal-label");
 const modalTitle = document.getElementById("modal-title");
 const modalDescription = document.getElementById("modal-description");
 const modalStatus = document.getElementById("modal-status");
+const modalPriority = document.getElementById("modal-priority");
 const createTaskBtn = document.getElementById("btn-create-task");
 const updateTaskBtns = document.getElementById("btns-update");
 const saveChangesBtn = document.getElementById("btn-save-changes");
@@ -68,7 +70,8 @@ export function setupModalFormSubmitHandler() {
       const title = modalTitle.value.trim();
       const description = modalDescription.value.trim();
       const status = STATUSES[modalStatus.selectedIndex];
-      const task = new Task(title, description, status);
+      const priority = PRIORITIES[modalPriority.selectedIndex];
+      const task = new Task(title, description, status, priority);
       addNewTask(task);
       closeModal();
     }
@@ -81,7 +84,14 @@ export function setupModalFormSubmitHandler() {
       const title = modalTitle.value.trim();
       const description = modalDescription.value.trim();
       const status = STATUSES[modalStatus.selectedIndex];
-      const task = new Task(title, description, status, idOfTaskToUpdate);
+      const priority = PRIORITIES[modalPriority.selectedIndex];
+      const task = new Task(
+        title,
+        description,
+        status,
+        priority,
+        idOfTaskToUpdate
+      );
       updateTask(task);
       closeModal();
     }
@@ -111,11 +121,16 @@ export function setupModalFormSubmitHandler() {
  *
  * @param {Task} task - The Task Object (optional)
  */
-function openModal(task = { title: "", description: "", status: "todo" }) {
+function openModal(
+  task = { title: "", description: "", status: "todo", priority: "low" }
+) {
   //populate modal
   modalTitle.value = task.title;
   modalDescription.value = task.description;
   modalStatus.selectedIndex = ["todo", "doing", "done"].indexOf(task.status);
+  modalPriority.selectedIndex = ["low", "medium", "high"].indexOf(
+    task.priority
+  );
 
   //show modal
   modal.classList.remove("hidden");

@@ -25,7 +25,6 @@ function setupMobileMenuHandler(event) {
   const overlay = document.getElementById("nav-overlay");
   const hideSidebarBtn = document.getElementById("btn-hide-sidebar");
   const closeBtn = document.getElementById("close-btn-nav");
-  console.log("Adding the event listener!");
 
   if (event.matches) {
     btnToggleMobileMenu.addEventListener("click", () => {
