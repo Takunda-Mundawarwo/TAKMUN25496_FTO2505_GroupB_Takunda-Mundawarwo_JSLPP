@@ -21,6 +21,7 @@
           alt="Kanban Logo"
           width="24"
           height="25"
+          id="mobile-menu-toggle"
         />
         <h1 class="mobile-hidden">Kanban</h1>
         <button
@@ -31,11 +32,14 @@
         </button>
       </div>
 
-      <div class="nav__nav-links nav__nav-links--mobile-hidden">
+      <div id="nav-overlay" class="hidden"></div>
+      <div id="nav-links" class="nav__nav-links nav__nav-links--mobile-hidden">
         <div>
           <h4>ALL BOARDS (1)</h4>
           <button class="button-primary-large btn-board">Launch Career</button>
         </div>
+
+        <span id="close-btn-nav">&times;</span>
 
         <div>
           <button id="btn-hide-sidebar" class="button-secondary btn-board">
@@ -63,7 +67,10 @@
         </button>
       </header>
 
-      <button id="btn-show-sidebar" class="button-primary-small hidden">
+      <button
+        id="btn-show-sidebar"
+        class="button-primary-small hidden mobile-hidden"
+      >
         <img
           src="./assets/icon-show-sidebar.svg"
           alt="Show Sidebar"
