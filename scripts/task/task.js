@@ -1,10 +1,10 @@
-import { tasks } from "./app.js";
-import { saveTasks } from "./localStorage.js";
+import { tasks } from "../app.js";
+import { saveTasks } from "../utilities/localStorage.js";
 import {
   renderTask,
   updateRenderedTask,
   deleteRenderedTask,
-} from "./render.js";
+} from "../UI/render.js";
 
 export class Task {
   /**

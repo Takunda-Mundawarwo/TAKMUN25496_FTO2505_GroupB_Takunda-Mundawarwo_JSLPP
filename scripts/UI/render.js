@@ -1,4 +1,4 @@
-import { Task } from "./task.js";
+import { Task } from "../task/task.js";
 
 const toDoList = document.getElementById("todo-list");
 const doingList = document.getElementById("doing-list");

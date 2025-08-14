@@ -1,5 +1,5 @@
-import { tasks } from "./app.js";
-import { Task, addNewTask, updateTask, deleteTask } from "./task.js";
+import { tasks } from "../app.js";
+import { Task, addNewTask, updateTask, deleteTask } from "../task/task.js";
 
 const STATUSES = ["todo", "doing", "done"];
 const PRIORITIES = ["low", "medium", "high"];
