@@ -5,6 +5,7 @@ import {
   setupModalCloseHandler,
   setupModalFormSubmitHandler,
 } from "./modalHandlers.js";
+import { setupSidebarHandler } from "./sidebar.js";
 
 export const tasks = retrieveTasks();
 
@@ -12,6 +13,7 @@ function initialiseKanban() {
   setupModalOpenHandler();
   setupModalCloseHandler();
   setupModalFormSubmitHandler();
+  setupSidebarHandler();
   tasks.forEach(renderTask);
 }
 

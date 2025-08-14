@@ -180,7 +180,7 @@
     cursor: pointer;
   }
 
-  .buttn-secondary:hover {
+  .button-secondary:hover {
     background-color: var(--grey-secondary-hover);
   }
 
@@ -199,6 +199,28 @@
   .add-btn-mobile {
     padding: 10px 14px;
     border-radius: 100%;
+  }
+
+  #btn-hide-sidebar {
+    position: relative;
+    /* display: flex;
+    align-items: center;
+    justify-content: start; */
+  }
+
+  #btn-show-sidebar {
+    position: absolute;
+    top: 90%;
+    padding: 0.5rem 1rem;
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+
+  #hide-sidebar-icon {
+    position: absolute;
+    top: 50%;
+    left: 7.5%;
+    transform: translateY(-50%);
   }
 
   @media (min-width: 768px) {
@@ -387,9 +409,15 @@
       grid-template-columns: 300px 1fr;
     }
 
-    .mobile-hidden,
-    .nav__nav-links--mobile-hidden {
+    .mobile-hidden {
       display: block;
+    }
+
+    .nav__nav-links--mobile-hidden {
+      height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .header--mobile-hidden {

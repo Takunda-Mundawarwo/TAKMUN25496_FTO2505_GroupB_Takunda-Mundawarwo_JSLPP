@@ -32,8 +32,23 @@
       </div>
 
       <div class="nav__nav-links nav__nav-links--mobile-hidden">
-        <h4>ALL BOARDS (1)</h4>
-        <button class="button-primary-large btn-board">Launch Career</button>
+        <div>
+          <h4>ALL BOARDS (1)</h4>
+          <button class="button-primary-large btn-board">Launch Career</button>
+        </div>
+
+        <div>
+          <button id="btn-hide-sidebar" class="button-secondary btn-board">
+            <img
+              src="./assets/icon-hide-sidebar.svg"
+              alt=""
+              width="24"
+              aria-hidden
+              id="hide-sidebar-icon"
+            />
+            Hide Sidebar
+          </button>
+        </div>
       </div>
     </nav>
 
@@ -47,6 +62,14 @@
           + Add New Task
         </button>
       </header>
+
+      <button id="btn-show-sidebar" class="button-primary-small hidden">
+        <img
+          src="./assets/icon-show-sidebar.svg"
+          alt="Show Sidebar"
+          width="24"
+        />
+      </button>
 
       <div id="tasks-section">
         <main>
