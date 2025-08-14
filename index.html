@@ -39,9 +39,26 @@
           <button class="button-primary-large btn-board">Launch Career</button>
         </div>
 
-        <span id="close-btn-nav">&times;</span>
+        <span id="close-btn-nav" class="hidden">&times;</span>
 
         <div>
+          <div id="theme-toggle-div">
+            <img
+              src="./assets/icon-light-theme.svg"
+              alt="Light Mode Icon"
+              width="24"
+            />
+            <input type="checkbox" id="theme-toggle" />
+            <label for="theme-toggle" id="theme-toggle-label">
+              <div class="ball"></div>
+            </label>
+            <img
+              src="./assets/icon-dark-theme.svg"
+              alt="Dark Mode Icon"
+              width="24"
+            />
+          </div>
+
           <button id="btn-hide-sidebar" class="button-secondary btn-board">
             <img
               src="./assets/icon-hide-sidebar.svg"

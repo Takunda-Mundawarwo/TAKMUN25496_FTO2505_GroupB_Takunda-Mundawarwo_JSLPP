@@ -1,24 +1,21 @@
-@layer reset, base, utilities, layout;
+@layer reset, theme, base, utilities, layout;
 
 :root {
   --purple: #635fc7;
   --purple-hover: #a8a4ff;
-  --black: #000112;
+  --text: #000112;
   --body-text: #2b2c37;
   --medium-grey: #828fa3;
+  --very-dark-grey: #20212c;
   --modal-input-borders: #dfe3e8;
   --lines: #e4ebfa;
   --background: #f4f7fd;
   --background-pure: white;
   --red: #ea5555;
   --red-hover: #ff9898;
-  --grey-secondary: #f0effa;
-  --grey-secondary-hover: #d8d7f1;
-
-  /* @media (prefers-color-scheme: dark) {
-    --background: #20212c;
-    --lines: #3e3f4e;
-  } */
+  --secondary-btns: #f0effa;
+  --secondary-btns-text: #635fc7;
+  --secondary-btns-hover: #d8d7f1;
 }
 
 @layer reset {
@@ -30,6 +27,18 @@
   }
 }
 
+@layer theme {
+  .dark {
+    --background: #20212c;
+    --background-pure: #2b2c37;
+    --text: white;
+    --lines: #3e3f4e;
+    --secondary-btns: #635fc7;
+    --secondary-btns-text: white;
+    --secondary-btns-hover: #a8a4ff;
+  }
+}
+
 @layer base {
   html {
     min-height: 100%;
@@ -37,7 +46,7 @@
 
   body {
     font-family: "Plus Jakarta Sans", Arial, sans-serif;
-    color: black;
+    color: var(--text);
     background-color: var(--background);
     margin: 0px;
     min-height: 100%;
@@ -171,10 +180,10 @@
   }
 
   .button-secondary {
-    color: var(--purple);
+    color: var(--secondary-btns-text);
     font-size: 0.8125rem;
     font-weight: bold;
-    background-color: var(--grey-secondary);
+    background-color: var(--secondary-btns);
     padding: 0.5rem;
     border: none;
     border-radius: 6.25rem;
@@ -182,7 +191,7 @@
   }
 
   .button-secondary:hover {
-    background-color: var(--grey-secondary-hover);
+    background-color: var(--secondary-btns-hover);
   }
 
   .btn-board {
@@ -241,6 +250,48 @@
     top: 50%;
     left: 7.5%;
     transform: translateY(-50%);
+  }
+
+  #theme-toggle-div {
+    background-color: var(--secondary-btns);
+    width: fit-content;
+    border-radius: 0.75rem;
+    padding: 0.875rem 2rem;
+    margin-bottom: 1rem;
+  }
+
+  #theme-toggle {
+    opacity: 0;
+    position: absolute;
+  }
+
+  #theme-toggle-label {
+    display: inline-block;
+    position: relative;
+    width: 2.5rem;
+    height: 1.25rem;
+    margin: 0 1.25rem;
+    background-color: var(--purple);
+    border-radius: 0.75rem;
+  }
+
+  #theme-toggle:checked + #theme-toggle-label {
+    background-color: var(--very-dark-grey);
+  }
+
+  .ball {
+    position: absolute;
+    top: 0.1875rem;
+    left: 0.1875rem;
+    background-color: white;
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 50%;
+    transition: transform 0.2s linear;
+  }
+
+  #theme-toggle:checked + #theme-toggle-label .ball {
+    transform: translateX(1.25rem);
   }
 
   @media (min-width: 768px) {
@@ -311,6 +362,7 @@
     height: 2.5rem;
     border-radius: 0.25rem;
     border: 1px solid var(--modal-input-borders);
+    background-color: white;
   }
 
   textarea {
