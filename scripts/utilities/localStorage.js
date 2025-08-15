@@ -16,7 +16,9 @@ export function retrieveTasks() {
       stopLoadingScreen();
       return retrievedTasks;
     } catch (error) {
-      console.error("Error parsing tasks from localStorage", error);
+      stopLoadingScreen();
+      Alert("Error parsing tasks from localStorage:", error);
+      return [];
     }
   } else {
     fetch("API_URL")

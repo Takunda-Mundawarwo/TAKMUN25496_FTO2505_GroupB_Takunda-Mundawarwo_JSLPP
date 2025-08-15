@@ -1,3 +1,4 @@
+//  Sets up Show/Hide sidebar buttons & Calls setupMobileMenuHandler to set up mobile menu opening and closing
 export function setupSidebarHandler() {
   const hideSidebarBtn = document.getElementById("btn-hide-sidebar");
   const showSidebarBtn = document.getElementById("btn-show-sidebar");
@@ -30,6 +31,7 @@ function setupMobileMenuHandler(event) {
     btnToggleMobileMenu.addEventListener("click", () => {
       hideSidebarBtn.classList.add("hidden");
       overlay.classList.remove("hidden");
+      closeBtn.classList.remove("hidden");
       mobileMenu.classList.remove("nav__nav-links--mobile-hidden");
       mobileMenu.classList.add("mobile-menu");
     });
@@ -37,6 +39,7 @@ function setupMobileMenuHandler(event) {
     closeBtn.addEventListener("click", () => {
       hideSidebarBtn.classList.remove("hidden");
       overlay.classList.add("hidden");
+      closeBtn.classList.add("hidden");
       mobileMenu.classList.add("nav__nav-links--mobile-hidden");
       mobileMenu.classList.remove("mobile-menu");
     });
@@ -44,12 +47,14 @@ function setupMobileMenuHandler(event) {
     overlay.addEventListener("click", () => {
       hideSidebarBtn.classList.remove("hidden");
       overlay.classList.add("hidden");
+      closeBtn.classList.add("hidden");
       mobileMenu.classList.add("nav__nav-links--mobile-hidden");
       mobileMenu.classList.remove("mobile-menu");
     });
   } else {
     hideSidebarBtn.classList.remove("hidden");
     overlay.classList.add("hidden");
+    closeBtn.classList.add("hidden");
     mobileMenu.classList.add("nav__nav-links--mobile-hidden");
     mobileMenu.classList.remove("mobile-menu");
   }

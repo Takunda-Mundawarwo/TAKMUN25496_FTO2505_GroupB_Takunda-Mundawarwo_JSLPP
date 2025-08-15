@@ -26,7 +26,7 @@ const confirmDeleteBtn = document.getElementById("btn-confirm-deletion");
 const cancelDeletionBtn = document.getElementById("btn-cancel-deletion");
 
 export function setupModalOpenHandler() {
-  //open Add New Task modal
+  //Add event listener to open Add New Task modal
   btnsAddTask.forEach((button) => {
     button.addEventListener("click", () => {
       modalLabel.innerText = "Add New Task";
@@ -35,7 +35,7 @@ export function setupModalOpenHandler() {
     });
   });
 
-  //open Update Task modal
+  //Add event listener to open Update Task modal
   tasksSection.addEventListener("click", function (event) {
     if (event.target.id === "task") {
       //Find selected task & open modal with task details

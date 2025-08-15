@@ -23,7 +23,7 @@ export function renderTask(task) {
       if (task.priority == "high") {
         toDoList.prepend(renderedTask);
       } else if (task.priority == "medium") {
-        //Find last high priority task and insert current task after it
+        //Find first low priority task and insert current task before it
         const toDoTasksArray = Array.from(toDoList.querySelectorAll("#task"));
         let firstLowPriorityToDo = toDoTasksArray.find((task) =>
           task.classList.contains("low")
@@ -79,6 +79,7 @@ export function renderTask(task) {
       }
       break;
   }
+  renderTaskCounts();
 }
 
 /**
@@ -99,6 +100,7 @@ export function updateRenderedTask(updatedTask) {
     taskToUpdate.classList.contains(updatedTask.priority)
   ) {
     taskToUpdate.innerHTML = updatedTask.title;
+    renderTaskCounts();
   } else {
     taskToUpdate.remove();
     renderTask(updatedTask);
@@ -117,4 +119,22 @@ export function deleteRenderedTask(deletedTaskId) {
     (task) => task.dataset.id == deletedTaskId
   );
   taskToDelete.remove();
+  renderTaskCounts();
+}
+
+/**
+ * Renders the task count for each column
+ */
+function renderTaskCounts() {
+  const toDoTasks = toDoList.querySelectorAll("#task");
+  const doingTasks = doingList.querySelectorAll("#task");
+  const doneTasks = doneList.querySelectorAll("#task");
+
+  const toDoCount = document.getElementById("todo-count");
+  const doingCount = document.getElementById("doing-count");
+  const doneCount = document.getElementById("done-count");
+
+  toDoCount.innerText = toDoTasks.length ? toDoTasks.length : 0;
+  doingCount.innerText = doingTasks.length ? doingTasks.length : 0;
+  doneCount.innerText = doneTasks.length ? doneTasks.length : 0;
 }

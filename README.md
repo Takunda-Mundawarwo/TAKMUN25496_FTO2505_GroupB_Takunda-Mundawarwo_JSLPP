@@ -3,6 +3,8 @@
 This project is a functional, responsive Kanban board built with HTML, CSS, and JavaScript.  
 This application allows you to create, manage, and prioritize tasks in a visual workflow to make planning and executing projects easier!
 
+[Watch my presentation of this project here!](https://us06web.zoom.us/clips/share/dAxZgXL-SzSTWGp9zX3uqg)
+
 ---
 
 ## Live Demo
